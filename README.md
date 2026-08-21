@@ -48,7 +48,7 @@ g++ main.cpp -o hello-fltk \$(fltk-config --ldflags --cxxflags)
 ```
 
 ## Licencja
-[Licencja](LICENCE) MIT
+[Licencja](LICENSE) MIT
 
 ## Autor
 **dastamu** – [Profil GitHub](https://github.com/dastamu)
