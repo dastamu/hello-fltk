@@ -1,0 +1,54 @@
+# hello-fltk
+> Aplikacja "Witaj w świecie FLTK"
+
+![Obraz](hello-fltk.png)
+
+## Projekt C++ z FLTK
+
+Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem biblioteki [FLTK](https://www.fltk.org) (Fast Light Toolkit).
+
+## Wymagania
+* Kompilator **C++** wspierający standard C++17 (lub nowszy)
+* Zainstalowana biblioteka **FLTK** (wersja 1.4)
+* Narzędzie budowania: **CMake**
+
+## Instalacja biblioteki (w skrócie)
+* **Linux (Debian):** `sudo apt install fltk`
+* **Linux (EL):** `sudo dnf install fltk`
+* **macOS (Homebrew):** `brew install fltk`
+* **Windows:** Pobierz ze strony [FLTK](https://www.fltk.org) lub zainstaluj przez vcpkg.
+
+## Kompilacja (CMake) i uruchomienie
+
+1. Sklonuj repozytorium lub przejdź do folderu projektu.
+   ```bash
+   git clone git@github.com:dastamu/hello-fltk.git
+   ``` 
+2. Utwórz folder na pliki budowania:
+   ```bash
+   mkdir build && cd build
+   ```
+3. Skonfiguruj projekt:
+   ```bash
+   cmake ..
+   ```
+4. Skompiluj program:
+   ```bash
+   cmake --build .
+   ```
+5. Zrób kroki 2...4 jednocześnie
+   ```bash
+   rm -rf build; mkdir build; cd build; cmake ..; make; cd ..
+   ```
+
+## Szybkie kompilowanie ręczne (g++ z pkg-config)
+Jeśli nie używasz CMake, możesz skompilować plik `main.cpp` poleceniem:
+```bash
+g++ main.cpp -o hello-fltk \$(fltk-config --ldflags --cxxflags)
+```
+
+## Licencja
+[Licencja](LICENCE) MIT
+
+## Autor
+**dastamu** – [Profil GitHub](https://github.com/dastamu)
