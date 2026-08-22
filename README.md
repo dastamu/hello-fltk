@@ -14,6 +14,7 @@ Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem bibl
 
 ## Instalacja biblioteki (w skrócie)
 * **Linux (Debian):** `sudo apt install fltk`
+* **Linux (Mint):** `sudo apt install fluid cmake`
 * **Linux (EL):** `sudo dnf install fltk`
 * **macOS (Homebrew):** `brew install fltk`
 * **Windows:** Pobierz ze strony [FLTK](https://www.fltk.org) lub zainstaluj przez vcpkg.
