@@ -20,7 +20,7 @@ Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem bibl
 
 ## Kompilacja (CMake) i uruchomienie
 
-1. Sklonuj repozytorium i przejdź do folderu projektu.
+1. Sklonuj repozytorium i przejdź do folderu projektu `hello-fltk`.
    ```bash
    git clone https://github.com/dastamu/hello-fltk.git
    git clone git@github.com:dastamu/hello-fltk.git
@@ -36,9 +36,11 @@ Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem bibl
    ```bash
    cmake ..
    ```
-4. Skompiluj program:
+4. Skompiluj program i opuść katalog `build`:
    ```bash
    cmake --build .
+
+   cd ..
    ```
 5. Zrób kroki 2...4 jednocześnie
    ```bash
