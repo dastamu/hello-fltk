@@ -44,11 +44,17 @@ Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem bibl
    ```bash
    rm -rf build; mkdir build; cd build; cmake ..; make; cd ..
    ```
+6. Uruchom aplikację
+   ```
+   ./build/hello-fltk
+   ```
 
-## Szybkie kompilowanie ręczne (g++ z pkg-config)
-Jeśli nie używasz CMake, możesz skompilować plik `main.cpp` poleceniem:
+## Szybkie kompilowanie ręczne (g++ z pkg-config) i uruchomienie
+Jeśli nie używasz CMake, możesz skompilować plik `main.cpp` poniższym poleceniem i uruchomić aplikację:
 ```bash
-g++ main.cpp -o hello-fltk \$(fltk-config --ldflags --cxxflags)
+g++ src/main.cpp -o hello-fltk $(fltk-config --ldflags --cxxflags)
+
+./hello-fltk
 ```
 
 ## Licencja
