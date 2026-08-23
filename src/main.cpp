@@ -38,8 +38,8 @@ int main(int argc, char **argv) {
     box->labelsize(24);          // Rozmiar czcionki
     
     btn->box(FL_FLAT_BOX);            // Całkowicie płaska ramka, brak cieni 3D
-    btn->color(Fl_Color(60));         // Nieco jaśniejszy szary dla wyróżnienia z tła okna
-    btn->selection_color(Fl_Color(80)); // Kolor przycisku w momencie jego wciskania
+    btn->color(fl_rgb_color(125,125,125));         // Nieco jaśniejszy szary dla wyróżnienia z tła okna
+    btn->selection_color(fl_rgb_color(80,80,80)); // Kolor przycisku w momencie jego wciskania
     btn->labelcolor(FL_WHITE);        // Biały kolor czcionki na przycisku
 
     // 4. Rejestracja funkcji callback
