@@ -1,26 +1,57 @@
 #include <FL/Fl.H>
 #include <FL/Fl_Window.H>
 #include <FL/Fl_Box.H>
+#include <FL/Fl_Button.H>
+#include <FL/fl_ask.H> // Wymagany nagłówek dla okien dialogowych (fl_message)
+
+// Definicja funkcji callback z MessageBoxem
+void button_callback(Fl_Widget* widget, void* data) {
+    // Wyświetlenie natywnego okna komunikatu FLTK
+    // Funkcja fl_message automatycznie przejmie ciemny motyw z aplikacji
+    fl_message("Cliked!");
+}
 
 int main(int argc, char **argv) {
+    // 0. Motyw ciemny. Ustawienie schematu (np. "gtk+" lub "gleam" lepiej wygląda w ciemnych barwach)
+    Fl::scheme("gtk+");
+
+    // Definiowanie kolorów ciemnego motywu
+    Fl::background(100, 100, 100);       // Tło główne (ciemny szary)
+    Fl::background2(150, 150, 150);      // Tło pól tekstowych / list
+    Fl::foreground(200, 200, 200);    // Kolor tekstu (jasny)
+
+    // Opcjonalne nadpisanie domyślnie wyszarzonych kolorów
+    // Fl::set_color(FL_BACKGROUND_COLOR, 45, 45, 45);
+    // Fl::set_color(FL_FOREGROUND_COLOR, 240, 240, 240);
+    // Fl::set_color(FL_INACTIVE_COLOR, 90, 90, 90);
+
     // 1. Tworzenie głównego okna programu (szerokość, wysokość, tytuł)
     Fl_Window *window = new Fl_Window(340, 180, "FLTK Hello World");
     
     // 2. Tworzenie widgetu tekstowego (pozycja x, pozycja y, szerokość, wysokość, tekst)
-    Fl_Box *box = new Fl_Box(20, 40, 300, 100, "Hello, World of FLTK!");
-    
-    // 3. Formatowanie tekstu
+    Fl_Box *box = new Fl_Box(20, 20, 300, 100, "Hello, World of FLTK!");
+    Fl_Button *btn = new Fl_Button(20, 140, 300, 25, "Clik Me");
+
+    // 3. Formatowanie kontrolek
     box->box(FL_UP_BOX);         // Wygląd ramki wokół tekstu
     box->labelfont(FL_BOLD);     // Pogrubiona czcionka
     box->labelsize(24);          // Rozmiar czcionki
     
-    // 4. Zamknięcie definicji okna
+    btn->box(FL_FLAT_BOX);            // Całkowicie płaska ramka, brak cieni 3D
+    btn->color(Fl_Color(60));         // Nieco jaśniejszy szary dla wyróżnienia z tła okna
+    btn->selection_color(Fl_Color(80)); // Kolor przycisku w momencie jego wciskania
+    btn->labelcolor(FL_WHITE);        // Biały kolor czcionki na przycisku
+
+    // 4. Rejestracja funkcji callback
+    btn->callback(button_callback, nullptr);
+
+    // 5. Zamknięcie definicji okna
     window->end();
     
-    // 5. Wyświetlenie okna na ekranie
+    // 6. Wyświetlenie okna na ekranie
     window->show(argc, argv);
     
-    // 6. Uruchomienie głównej pętli zdarzeń FLTK
+    // 7. Uruchomienie głównej pętli zdarzeń FLTK
     return Fl::run();
 }
 
