@@ -3,6 +3,19 @@
 #include <FL/Fl_Box.H>
 #include <FL/Fl_Button.H>
 #include <FL/fl_ask.H> // Wymagany nagłówek dla okien dialogowych (fl_message)
+#include "version.h"
+
+void show_version() {
+    std::cout << " Version: " << APP_VERSION << "\n";
+}
+
+void show_help() {
+    std::cout << " Sposób użycia:\n"
+              << "   hello-fltk [opcje]\n\n"
+              << " Opcje:\n"
+              << "   -V, --version    Wyświetla wersję programu bazującą na tagu Git\n"
+              << "   -h, --help       Wyświetla tę pomoc\n";
+}
 
 // Definicja funkcji callback z MessageBoxem
 void button_callback(Fl_Widget* widget, void* data) {
@@ -12,6 +25,26 @@ void button_callback(Fl_Widget* widget, void* data) {
 }
 
 int main(int argc, char **argv) {
+
+    // Sprawdzamy podane argumenty
+    if (argc > 1) {
+        std::string argument = argv[1];
+
+        if (argument == "-V" || argument == "--version") {
+            show_version();
+            return 0; // Kończymy program sukcesem po wyświetleniu wersji
+        } 
+        else if (argument == "-h" || argument == "--help") {
+            show_help();
+            return 0; // Kończymy program po wyświetleniu pomocy
+        } 
+        else {
+            std::cerr << "Błąd: Nieznana opcja '" << argument << "'\n";
+            show_help();
+            return 1; // Kończymy program z kodem błędu
+        }
+    }
+
     // 0. Motyw ciemny. Ustawienie schematu (np. "gtk+" lub "gleam" lepiej wygląda w ciemnych barwach)
     Fl::scheme("gtk+");
 

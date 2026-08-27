@@ -1,0 +1,7 @@
+#ifndef APP_VERSION_H
+#define APP_VERSION_H
+
+// Te zmienne zostaną automatycznie uzupełnione przez CMake
+#define APP_VERSION "@VERSION_FROM_GIT@"
+
+#endif // APP_VERSION
