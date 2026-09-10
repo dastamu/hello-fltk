@@ -50,6 +50,9 @@ Prosta aplikacja z interfejsem graficznym napisana w języku C++ z użyciem bibl
 6. Uruchom aplikację
    ```
    ./build/hello-fltk
+
+   ./build/hello-fltk -V
+    Version: v0.0.1-3-gc0fe4f2
    ```
 
 ## Szybkie kompilowanie ręczne (g++ z pkg-config) i uruchomienie

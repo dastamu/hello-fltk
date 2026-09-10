@@ -3,6 +3,7 @@
 #include <FL/Fl_Box.H>
 #include <FL/Fl_Button.H>
 #include <FL/fl_ask.H> // Wymagany nagłówek dla okien dialogowych (fl_message)
+#include <iostream>
 #include "version.h"
 
 void show_version() {
@@ -62,8 +63,10 @@ int main(int argc, char **argv) {
     Fl_Window *window = new Fl_Window(340, 180, "FLTK Hello World");
     
     // 2. Tworzenie widgetu tekstowego (pozycja x, pozycja y, szerokość, wysokość, tekst)
-    Fl_Box *box = new Fl_Box(20, 20, 300, 100, "Hello, World of FLTK!");
-    Fl_Button *btn = new Fl_Button(20, 140, 300, 25, "Clik Me");
+    Fl_Box *box = new Fl_Box(20, 20, 300, 80, "Hello, World of FLTK!");
+    Fl_Button *btn = new Fl_Button(20, 120, 300, 25, "Clik Me");
+
+    Fl_Box *boxver = new Fl_Box(20, 150, 300, 20, APP_VERSION);
 
     // 3. Formatowanie kontrolek
     box->box(FL_UP_BOX);         // Wygląd ramki wokół tekstu

@@ -23,8 +23,8 @@ endif()
 
 # Wygeneruj plik 'version.h' na podstawie szablonu 'version.h.in'
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/version.h.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/version.h"
+    "src/version.h.in"
+    "version.h"
 )
 #target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
